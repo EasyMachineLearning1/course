@@ -1,0 +1,60 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.venv/
+
+# Virtual Environment (ваша папка venv)
+venv/
+venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# База данных
+*.db
+*.sqlite
+*.sqlite3
+
+# Логи
+*.log
+*.pid
+
+# Файлы проекта
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Переменные окружения
+.env
+.env.local
+.env.*.local
+
+# Результаты тестов
+htmlcov/
+.tox/
+.coverage
+coverage.xml
+
+# Загрузки и временные файлы
+downloads/
+tmp/
+temp/
+
+# Настройки IDE
+*.iml
+project.pbxproj

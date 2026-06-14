@@ -1,0 +1,159 @@
+/* Основные стили */
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.container {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    padding: 30px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+/* Стили для карточек */
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table thead {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.table thead th {
+    border: none;
+}
+
+/* Кнопки */
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    transition: transform 0.2s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #5a67d8 0%, #6b46a0 100%);
+}
+
+.btn-warning {
+    background: #fbbf24;
+    border: none;
+}
+
+.btn-danger {
+    background: #ef4444;
+    border: none;
+}
+
+/* Бейджи категорий */
+.badge-work {
+    background: linear-gradient(135deg, #10b981, #059669);
+}
+
+.badge-personal {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+}
+
+.badge-friends {
+    background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+}
+
+/* Анимации */
+table tr {
+    transition: all 0.3s;
+}
+
+table tr:hover {
+    background-color: #f3f4f6;
+    transform: scale(1.01);
+}
+
+/* Формы */
+form {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+}
+
+/* Принудительные размеры для карточек */
+.row.g-3 {
+    display: flex;
+    flex-wrap: wrap;
+    margin-right: -0.5rem;
+    margin-left: -0.5rem;
+}
+
+.row.g-3 > [class*="col-"] {
+    padding-right: 0.5rem;
+    padding-left: 0.5rem;
+}
+
+/* Фиксированная минимальная ширина карточек */
+.stats-card {
+    min-width: 120px;
+}
+
+/* Для экранов меньше 576px - карточки в 2 ряда */
+@media (max-width: 576px) {
+    .stats-card h2 {
+        font-size: 1.5rem;
+    }
+    .stats-card i {
+        font-size: 1.8rem;
+    }
+}
+
+/* Стили для карточек статистики */
+.stats-card {
+    border: none;
+    border-radius: 15px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+}
+
+.stats-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.stats-card .card-body {
+    padding: 1.5rem;
+}
+
+.stats-card i {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.stats-card h3 {
+    font-size: 2rem;
+    margin: 0;
+    font-weight: bold;
+}
+
+.stats-card p {
+    margin: 0;
+    opacity: 0.8;
+}
+
+/* Цвета карточек */
+.stats-total { background: linear-gradient(135deg, #667eea, #764ba2); }
+.stats-work { background: linear-gradient(135deg, #11998e, #38ef7d); }
+.stats-personal { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+.stats-friends { background: linear-gradient(135deg, #fa709a, #fee140); }

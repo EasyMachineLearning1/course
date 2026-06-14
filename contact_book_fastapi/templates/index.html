@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block title %}Список контактов{% endblock %}
+
+{% block content %}
+<!-- ========== КАРТОЧКИ СТАТИСТИКИ ========== -->
+<div class="row g-3 mb-4">
+    <!-- Всего контактов -->
+    <div class="col-12 col-sm-6 col-md-3">
+        <div class="card stats-card stats-total h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-address-book"></i>
+                <h2 class="mt-2">{{ contacts|length }}</h2>
+                <p class="mb-0">Всего контактов</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Рабочие контакты -->
+    <div class="col-12 col-sm-6 col-md-3">
+        <div class="card stats-card stats-work h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-briefcase"></i>
+                <h2 class="mt-2">{{ contacts|selectattr("category", "equalto", "Работа")|list|length }}</h2>
+                <p class="mb-0">Рабочие</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Личные контакты -->
+    <div class="col-12 col-sm-6 col-md-3">
+        <div class="card stats-card stats-personal h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-user"></i>
+                <h2 class="mt-2">{{ contacts|selectattr("category", "equalto", "Личное")|list|length }}</h2>
+                <p class="mb-0">Личные</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Друзья -->
+    <div class="col-12 col-sm-6 col-md-3">
+        <div class="card stats-card stats-friends h-100">
+            <div class="card-body text-center">
+                <i class="fas fa-users"></i>
+                <h2 class="mt-2">{{ contacts|selectattr("category", "equalto", "Друзья")|list|length }}</h2>
+                <p class="mb-0">Друзья</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- ========== ОСНОВНАЯ ТАБЛИЦА С КОНТАКТАМИ ========== -->
+<div class="card">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+        <h4 class="mb-0">
+            <i class="fas fa-list"></i> Список контактов
+        </h4>
+        <div>
+            <a href="/add" class="btn btn-light btn-sm me-2">
+                <i class="fas fa-plus"></i> Добавить
+            </a>
+        </div>
+    </div>
+    <div class="card-body">
+        {% if contacts %}
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th><i class="fas fa-user"></i> Имя</th>
+                            <th><i class="fas fa-phone"></i> Телефон</th>
+                            <th><i class="fas fa-envelope"></i> Email</th>
+                            <th><i class="fas fa-tag"></i> Категория</th>
+                            <th><i class="fas fa-cogs"></i> Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for contact in contacts %}
+                        <tr>
+                            <td>{{ contact.id }}</td>
+                            <td>
+                                <strong>{{ contact.name }}</strong>
+                            </td>
+                            <td>{{ contact.phone or '-' }}</td>
+                            <td>{{ contact.email or '-' }}</td>
+                            <td>
+                                {% if contact.category == 'Работа' %}
+                                    <span class="badge bg-success">
+                                        <i class="fas fa-briefcase"></i> {{ contact.category }}
+                                    </span>
+                                {% elif contact.category == 'Личное' %}
+                                    <span class="badge bg-info">
+                                        <i class="fas fa-user"></i> {{ contact.category }}
+                                    </span>
+                                {% else %}
+                                    <span class="badge bg-warning text-dark">
+                                        <i class="fas fa-users"></i> {{ contact.category }}
+                                    </span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <a href="/edit/{{ contact.id }}" class="btn btn-sm btn-warning me-1" title="Редактировать">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <a href="/delete/{{ contact.id }}" class="btn btn-sm btn-danger" 
+                                   onclick="return confirm('Вы уверены, что хотите удалить контакт {{ contact.name }}?')" 
+                                   title="Удалить">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Дополнительная статистика под таблицей -->
+            <div class="alert alert-secondary mt-3 text-center">
+                <i class="fas fa-chart-line"></i> 
+                Всего контактов: <strong>{{ contacts|length }}</strong> | 
+                <i class="fas fa-briefcase text-success"></i> Работа: {{ contacts|selectattr("category", "equalto", "Работа")|list|length }} | 
+                <i class="fas fa-user text-info"></i> Личные: {{ contacts|selectattr("category", "equalto", "Личное")|list|length }} | 
+                <i class="fas fa-users text-warning"></i> Друзья: {{ contacts|selectattr("category", "equalto", "Друзья")|list|length }}
+            </div>
+            
+        {% else %}
+            <div class="alert alert-info text-center">
+                <i class="fas fa-info-circle fa-2x mb-2"></i>
+                <h5>У вас пока нет контактов</h5>
+                <p>Нажмите кнопку "Добавить", чтобы создать первый контакт.</p>
+                <a href="/add" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Добавить контакт
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
